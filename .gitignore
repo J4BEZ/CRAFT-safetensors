@@ -1,6 +1,10 @@
-*.pyc
+*.py[cod]
 *.swp
 *.pkl
 *.pth
+*.safetensors
 result*
 weights*
+
+__pycache__/
+*.egg-info
