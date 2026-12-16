@@ -19,15 +19,14 @@ from PIL import Image
 import cv2
 from skimage import io
 import numpy as np
-import craft_utils
-import imgproc
-import file_utils
 import json
 import zipfile
 
 from safetensors.torch import load_file
 
-from craft import CRAFT
+from craft_safetensors import CRAFT, RefineNet
+from craft_safetensors.utils import craft_utils, imgproc, file_utils
+
 
 
 def str2bool(v):
@@ -130,7 +129,6 @@ if __name__ == '__main__':
     # LinkRefiner
     refine_net = None
     if args.refine:
-        from refinenet import RefineNet
         refine_net = RefineNet()
         print('Loading weights of refiner from checkpoint (' + args.refiner_model + ')')
         if args.cuda:

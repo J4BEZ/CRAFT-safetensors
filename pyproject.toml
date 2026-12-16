@@ -25,6 +25,5 @@ dependencies = [
 [project.optional-dependencies]
 hub = ["huggingface-hub"]
 
-[tool.setuptools]
-packages = ["basenet"]
-py-modules = ["craft", "craft_utils", "imgproc", "file_utils", "refinenet"]
+[tool.setuptools.packages.find]
+where = ["src"]
