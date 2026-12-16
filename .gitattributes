@@ -1,0 +1,5 @@
+# Keep LF in the repository and the working tree, regardless of core.autocrlf
+* text=auto eol=lf
+
+*.gif binary
+*.pth binary

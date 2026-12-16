@@ -1,5 +1,5 @@
 ## CRAFT: Character-Region Awareness For Text detection
-Official Pytorch implementation of CRAFT text detector | [Paper](https://arxiv.org/abs/1904.01941) | [Pretrained Model](https://drive.google.com/open?id=1Jk4eGD7crsqCCg9C9VjCLkMN3ze8kutZ) | [Supplementary](https://youtu.be/HI8MzpY8KMI)
+Official Pytorch implementation of CRAFT text detector | [Paper](https://arxiv.org/abs/1904.01941) | [Pretrained Model](https://drive.google.com/open?id=1Jk4eGD7crsqCCg9C9VjCLkMN3ze8kutZ) | [Supplementary](https://youtu.be/HI8MzpY8KMI) | [Original Repo](https://github.com/clovaai/CRAFT-pytorch)
 
 **[Youngmin Baek](mailto:youngmin.baek@navercorp.com), Bado Lee, Dongyoon Han, Sangdoo Yun, Hwalsuk Lee.**
  
@@ -9,6 +9,9 @@ Clova AI Research, NAVER Corp.
 
 ### Overview
 PyTorch implementation for CRAFT text detector that effectively detect text area by exploring each character region and affinity between characters. The bounding box of texts are obtained by simply finding minimum bounding rectangles on binary map after thresholding character region and affinity scores. 
+
+> This fork refactors the original code for PyTorch 2.14 (torch 2.14, torchvision 0.29, NumPy 2.4)   
+> The model and the pretrained weights are unchanged.
 
 <img width="1000" alt="teaser" src="./figures/craft_example.gif">
 
@@ -21,13 +24,15 @@ PyTorch implementation for CRAFT text detector that effectively detect text area
 ## Getting started
 ### Install dependencies
 #### Requirements
-- PyTorch>=0.4.1
-- torchvision>=0.2.1
-- opencv-python>=3.4.2
-- check requiremtns.txt
+Dependencies are listed in `pyproject.toml`. Install with [uv](https://docs.astral.sh/uv/):
 ```
-pip install -r requirements.txt
+uv pip install git+https://github.com/J4BEZ/CRAFT-pytorch.git
 ```
+On Colab, the dependencies are already installed, so skip them:
+```
+uv pip install --system --no-deps git+https://github.com/J4BEZ/CRAFT-pytorch.git
+```
+To run `test.py`, clone this repository instead.
 
 ### Training
 The code for training is not included in this repository, and we cannot release the full training code for IP reason.
