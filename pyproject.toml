@@ -1,5 +1,4 @@
-# CRAFT (NAVER Clova AI, MIT) refactored for Pytorch 2.14+ and safetensors support.
-# Lower bounds follow the current Colab GPU runtime (googlecolab/backend-info, 2026-12-15, KST[UTC+9]).
+# CRAFT (NAVER Clova AI, MIT) refactored for PyTorch and safetensors support.
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -8,23 +7,23 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "craft-safetensors"
 version = "0.1.0"
-description = "CRAFT text detector, refactored for Pytorch 2.14+ and safetensors support"
+description = "CRAFT text detector, refactored for PyTorch and safetensors support"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.14",
-    "torchvision>=0.29", 
-    "opencv-python>=5.1", 
-    "numpy>=2.4", 
-    "scikit-image>=0.25", 
-    "pillow>=13.0", 
-    "safetensors>=0.7",
+    "torch>=1.12.1",
+    "torchvision>=0.13.1", 
+    "opencv-python>=4.5.5.64", 
+    "numpy>=1.23.5", 
+    "scikit-image>=0.19.3", 
+    "pillow>=9.0.1", 
+    "safetensors>=0.3.0",
 ]
 
 [project.optional-dependencies]
-hub = ["huggingface-hub>=2.7"]
+hub = ["huggingface-hub"]
 
 [tool.setuptools]
 packages = ["basenet"]

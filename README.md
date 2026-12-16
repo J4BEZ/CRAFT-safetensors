@@ -10,7 +10,8 @@ Clova AI Research, NAVER Corp.
 ### Overview
 PyTorch implementation for CRAFT text detector that effectively detect text area by exploring each character region and affinity between characters. The bounding box of texts are obtained by simply finding minimum bounding rectangles on binary map after thresholding character region and affinity scores. 
 
-> This fork refactors the original code for PyTorch 2.14 (torch 2.14, torchvision 0.29, NumPy 2.4)   
+> This fork refactors the original code for current PyTorch and NumPy, and loads the weights from safetensors.   
+> `test.py` gives identical results from the lowest supported versions (torch 1.12, torchvision 0.13, NumPy 1.23) to the latest tested ones (torch 2.15, torchvision 0.29, NumPy 2.5).   
 > The model and the pretrained weights are unchanged.
 
 <img width="1000" alt="teaser" src="./figures/craft_example.gif">
@@ -39,16 +40,19 @@ The code for training is not included in this repository, and we cannot release 
 
 
 ### Test instruction using pretrained model
-- Download the trained models
- 
- *Model name* | *Used datasets* | *Languages* | *Purpose* | *Model Link* |
- | :--- | :--- | :--- | :--- | :--- |
-General | SynthText, IC13, IC17 | Eng + MLT | For general purpose | [Click](https://drive.google.com/open?id=1Jk4eGD7crsqCCg9C9VjCLkMN3ze8kutZ)
-IC15 | SynthText, IC15 | Eng | For IC15 only | [Click](https://drive.google.com/open?id=1i2R7UIUqmkUtF0jv_3MXTqmQ_9wuAnLf)
-LinkRefiner | CTW1500 | - | Used with the General Model | [Click](https://drive.google.com/open?id=1XSaFwBkOaFOdtk4Ane3DFyJGPRw6v5bO)
+- Download the trained models into `weights/`
 
-* Run with pretrained model
-``` (with python 3.7)
+The original Google Drive links return 404 as of December 2026.
+The same weights, converted to safetensors, are archived at [J4BEZ/craft-safetensors](https://huggingface.co/J4BEZ/craft-safetensors).
+ 
+ *Model name* | *Used datasets* | *Languages* | *Purpose* | *Model Link* | *Original Link* |
+ | :--- | :--- | :--- | :--- | :--- | :--- |
+General | SynthText, IC13, IC17 | Eng + MLT | For general purpose | [craft_mlt_25k.safetensors](https://huggingface.co/J4BEZ/craft-safetensors/blob/main/craft_mlt_25k.safetensors) | [Click](https://drive.google.com/open?id=1Jk4eGD7crsqCCg9C9VjCLkMN3ze8kutZ)
+IC15 | SynthText, IC15 | Eng | For IC15 only | [craft_ic15_20k.safetensors](https://huggingface.co/J4BEZ/craft-safetensors/blob/main/craft_ic15_20k.safetensors) | [Click](https://drive.google.com/open?id=1i2R7UIUqmkUtF0jv_3MXTqmQ_9wuAnLf)
+LinkRefiner | CTW1500 | - | Used with the General Model | [craft_refiner_CTW1500.safetensors](https://huggingface.co/J4BEZ/craft-safetensors/blob/main/craft_refiner_CTW1500.safetensors) | [Click](https://drive.google.com/open?id=1XSaFwBkOaFOdtk4Ane3DFyJGPRw6v5bO)
+
+* Run with pretrained model (Python 3.10+)
+```
 python test.py --trained_model=[weightfile] --test_folder=[folder path to test images]
 ```
 
