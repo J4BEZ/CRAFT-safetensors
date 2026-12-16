@@ -234,10 +234,10 @@ def getDetBoxes(textmap, linkmap, text_threshold, link_threshold, low_text, poly
 
     return boxes, polys
 
-def adjustResultCoordinates(polys, ratio_w, ratio_h, ratio_net = 2):
+def adjustResultCoordinates(polys: list[np.ndarray] | np.ndarray, ratio_w, ratio_h, ratio_net = 2):
     if len(polys) > 0:
-        polys = np.array(polys)
-        for k in range(len(polys)):
-            if polys[k] is not None:
-                polys[k] *= (ratio_w * ratio_net, ratio_h * ratio_net)
+
+        polys = [p * (ratio_w * ratio_net, ratio_h * ratio_net) if p is not None else None 
+                 for p in polys]
+
     return polys
