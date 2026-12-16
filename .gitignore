@@ -1,6 +1,9 @@
-*.pyc
+*.py[cod]
 *.swp
 *.pkl
 *.pth
 result*
 weights*
+
+__pycache__/
+*.egg-info
